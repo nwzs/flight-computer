@@ -64,4 +64,5 @@
 - Buzzer rated 3–20 V so it works from 3.3 V or straight from the battery through the 2N3904.
 
 **Numbers:** Device ID 0x431 (STM32F411xC/E, a genuine F411). USB Full Speed, DFU protocol 1.1. Option bytes + 1 KB of flash read in 55 ms. Sayal $77.29 incl. HST; Tier 1 total ~$365.
+
 **Next:** solder headers at the DME (Nov 30), then blink PC13 in STM32CubeIDE.
