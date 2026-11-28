@@ -48,3 +48,20 @@
 - Rocket kit and motors are backordered at the hobby shop, expected Dec 5–15. Kit measuring and the measured OpenRocket model move into the winter break; no milestones change.
 
 **Next:** buy a USB-A to C data cable.
+
+## 2026-11-28: Sayal parts run + first connection to the Black Pill
+**Did:**
+- Bought the remaining Tier 1 parts at Sayal Mississauga: USB-A to C data cable, FR4 double-sided protoboard, practice board, active buzzer (ATFC-2024, 3–20 V), heat shrink, 26 AWG silicone wire, UNI-T UT131C multimeter
+- Connected to the STM32F411's built-in USB DFU bootloader with STM32CubeProgrammer
+- Booked a DME soldering station for Nov 30
+
+![CubeProgrammer DFU connection]([photos/2026-11-28-dfu-connect.png](https://claude.ai/api/03ef5ef8-1375-4dda-8ab1-0a01fbbe4c9d/files/375255a9-6c16-4e63-8475-d9e50d291653/preview))
+
+**Problems / decisions:**
+- Windows already listed "STM32 Bootloader" under USB devices; CubeProgrammer just needed a port refresh before Connect.
+- "Could not read NVM size" warning is expected over DFU. The default 512 KB is correct for the F411CE.
+- Silicone wire instead of PVC or solid-core: flexible under launch vibration, and the insulation doesn't melt near the iron.
+- Buzzer rated 3–20 V so it works from 3.3 V or straight from the battery through the 2N3904.
+
+**Numbers:** Device ID 0x431 (STM32F411xC/E, a genuine F411). USB Full Speed, DFU protocol 1.1. Option bytes + 1 KB of flash read in 55 ms. Sayal $77.29 incl. HST; Tier 1 total ~$365.
+**Next:** solder headers at the DME (Nov 30), then blink PC13 in STM32CubeIDE.
