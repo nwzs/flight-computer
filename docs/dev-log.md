@@ -55,7 +55,7 @@
 - Connected to the STM32F411's built-in USB DFU bootloader with STM32CubeProgrammer
 - Booked a DME soldering station for Nov 30
 
-![CubeProgrammer DFU connection]("C:\Users\solom\Downloads\1795906653201_image.png")
+![CubeProgrammer DFU connection](<img width="530" height="343" alt="1795906653201_image" src="https://github.com/user-attachments/assets/d1bde946-359e-4641-8ef1-0bc26c671cd1" />)
 
 **Problems / decisions:**
 - Windows already listed "STM32 Bootloader" under USB devices; CubeProgrammer just needed a port refresh before Connect.
