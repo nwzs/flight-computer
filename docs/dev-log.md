@@ -23,18 +23,28 @@
 
 **Next:** DME online module and Creatron run by Nov 8; pick up the kit and measure the payload bay.
 
-## 2026-11-21: Tier 1 parts arrived (mostly)
-
+## 2026-11-21: Tier 1 parts arrived
 **Did:**
-- Received the DigiKey order: LSM6DSO32, BMP388, W25Q128 flash, Micro-Lipo USB-C charger, JST-PH header
-- Received the Amazon order: 602040 500 mAh LiPo and JST-PH 2.0 pigtails
-- Received Universal-Solder order (2× Black Pill + ST-Link)
+- Received DigiKey order: LSM6DSO32, BMP388, W25Q128 flash, Micro-Lipo USB-C charger, JST-PH header
+- Received Amazon order: 602040 500 mAh protected LiPo, JST-PH 2.0 pigtails
+- Received Universal-Solder order: 2× WeAct Black Pill (STM32F411CEU6), ST-Link V2
 
-**Problems/decisions:**
-- Amazon items arrived in duplicate. Keeping the spare LiPo (useful for long pad waits and Tier 2); returning the extra pigtails if easy.
-- Rocket kit and motors still waiting for pickup at the hobby shop.
-- ~2 weeks behind schedule after assignments. Moved Phase 1a into winter break; Tier 1 flight-ready target stays ~Feb 7, board order moves to ~Mar 14.
 
-**Numbers:** ~$288 CAD spent on Tier 1 so far.
+**Problems / decisions:**
+- Universal-Solder package sat unnoticed for a while. Lobby construction moved the mailboxes.
+- Amazon order arrived twice. Keeping the spare LiPo; spare pigtails become power wire and the arming plug.
+- Creatron has closed, so small parts come from Sayal instead.
+- ELE404 lab kit covers the breadboard, jumpers, resistors, LEDs and 2N3904.
+- Tier 1 arming: a shorted JST-PH plug in series with the battery. Plug in = armed.
+- About 2 weeks behind. Tier 1 flight-ready target stays ~Feb 7; board order moves to ~Mar 14.
 
-**Next:** pick up kit, Creatron run, book DME soldering session, install STM32CubeIDE.
+**Numbers:** $288 CAD spent on Tier 1 so far.
+**Next:** data cable + small parts, book DME soldering, first connection to the Black Pill.
+
+## 2026-11-22: First DFU attempt; kit backordered
+**Did:** Installed STM32CubeProgrammer v2.24 and powered a Black Pill over USB-C (power LED on).
+**Problems / decisions:**
+- DFU never showed up. The only USB-C cable I had was a headphone charging cable, which is charge-only (no data lines).
+- Rocket kit and motors are backordered at the hobby shop, expected Dec 5–15. Kit measuring and the measured OpenRocket model move into the winter break; no milestones change.
+
+**Next:** buy a USB-A to C data cable.
