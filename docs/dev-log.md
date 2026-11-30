@@ -66,3 +66,21 @@
 **Numbers:** Device ID 0x431 (STM32F411xC/E, a genuine F411). USB Full Speed, DFU protocol 1.1. Option bytes + 1 KB of flash read in 55 ms. Sayal $77.29 incl. HST; Tier 1 total ~$365.
 
 **Next:** solder headers at the DME (Nov 30), then blink PC13 in STM32CubeIDE.
+
+## 2026-11-30: First soldering session, headers on everything
+**Did:**
+- First time soldering. Booked a DME soldering station (SLC 308) with a staff member on hand, and practised on a 5×7 cm protoboard with scrap pigtail wire first
+- Soldered headers onto the BMP388 (8 pins), LSM6DSO32 (bottom row of 9), W25Q128 (7) and the Black Pill (2×20 pointing down, plus the 4-pin SWD header pointing up)
+- Continuity-tested every neighbouring pin pair with a multimeter: no bridges
+
+**Problems / decisions:**
+- Solder stopped melting after the first joint. The iron was at 340 °C, so it was technique: the tip needed cleaning and re-tinning, I was touching the joint with the point instead of the chisel's flat face, and I was lifting the iron before feeding solder. Keeping the iron on the joint while feeding solder in fixed it.
+- The wire stripper kept chewing up the wires because I was using the solid-core notches. The stranded side's 26 AWG hole works.
+- Broke a header strip into the wrong lengths. Pieces side by side work fine (8 + 1, 5 + 2), since each pin has its own joint; I used the protoboard as a jig to keep them straight.
+- SWD header points up, not down. Pointing down, its 4 pins would land in one breadboard strip and short together; pointing up, the ST-Link can connect while the board sits in a breadboard.
+- Skipped the LSM6DSO32's top row (aux sensor interface plus duplicate CS/DO/GND) and left the Micro-Lipo charger without a header, since it's a bench charger and doesn't fly.
+- LiPo splice pushed to a January DME session. It isn't needed until the flight board, since everything runs on USB power for now.
+
+**Numbers:** 68 header joints (44 on the Black Pill, 24 on the breakouts). Iron at 340 °C, leaded solder.
+
+**Next:** power check and DFU reconnect, blink PC13 in STM32CubeIDE, pick up the rocket kit (Dec 5–15).
