@@ -2,15 +2,13 @@
 
 A model-rocket flight computer that logs barometric altitude and 6-axis IMU data from the pad to landing, built in three tiers: an off-the-shelf perfboard logger, then a custom 4-layer PCB, then telemetry.
 
-> **Status:** Phase 1 (breadboard). All Tier 1 electronics in hand, and the STM32 toolchain is verified on the board. Next: solder headers, blink, then SPI sensor drivers. First flight planned for spring 2027. Progress is logged in the [dev log](docs/dev-log.md).
-
-<!-- Add a photo of the board/rocket here once one exists -->
+> **Status:** Phase 1 (breadboard). All Tier 1 electronics in hand, and the STM32 toolchain is verified on the board. Headers are soldered on the Black Pill and all three sensor boards. Next: blink, then SPI sensor drivers. First flight planned for spring 2027. Progress is logged in the [dev log](docs/dev-log.md).
 
 ## Tier status
 
 | Tier | What it is | Status |
 |---|---|---|
-| 1 | WeAct Black Pill (STM32F411) + Adafruit BMP388 / LSM6DSO32 / W25Q128 breakouts on perfboard, flown in an Estes Orbitron | **In progress**: parts in hand, MCU toolchain verified |
+| 1 | WeAct Black Pill (STM32F411) + Adafruit BMP388 / LSM6DSO32 / W25Q128 breakouts on perfboard, flown in an Estes Orbitron | **In progress**: parts in hand, MCU toolchain verified, headers soldered |
 | 2 | Custom 4-layer PCB, JLCPCB-assembled (`hardware/fc-v1`) | Not started |
 | 3 | LoRa telemetry (RFM95W, DNP footprint on Tier 2), then deployment control | Not started |
 
@@ -20,7 +18,8 @@ A model-rocket flight computer that logs barometric altitude and 6-axis IMU data
 - [x] OpenRocket practice model and sims; motor choice (D12-5)
 - [x] Tier 1 parts sourced (BMP390 out of stock everywhere → BMP388 for Tier 1)
 - [x] First connection to the STM32F411 over USB DFU (device ID 0x431)
-- [ ] Headers soldered, LED blink from STM32CubeIDE
+- [x] Headers soldered on the Black Pill and sensor breakouts
+- [ ] LED blink from STM32CubeIDE
 - [ ] SPI drivers: BMP388, LSM6DSO32, W25Q128 (WHO_AM_I / chip ID checks)
 - [ ] Logging + flight state machine, "fake flight" test replaying the OpenRocket CSV
 - [ ] Measured OpenRocket model from the built kit
