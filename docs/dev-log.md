@@ -73,6 +73,10 @@
 - Soldered headers onto the BMP388 (8 pins), LSM6DSO32 (bottom row of 9), W25Q128 (7) and the Black Pill (2×20 pointing down, plus the 4-pin SWD header pointing up)
 - Continuity-tested every neighbouring pin pair with a multimeter: no bridges
 
+<img width="400" alt="Black Pill, W25Q128, BMP388 and LSM6DSO32 with headers soldered, next to the practice protoboard" src="photos/2026-11-30-soldered-boards.jpg" />
+
+*Black Pill and the three sensor/flash breakouts with headers on, next to the practice protoboard and leftover header pieces.*
+
 **Problems / decisions:**
 - Solder stopped melting after the first joint. The iron was at 340 °C, so it was technique: the tip needed cleaning and re-tinning, I was touching the joint with the point instead of the chisel's flat face, and I was lifting the iron before feeding solder. Keeping the iron on the joint while feeding solder in fixed it.
 - The wire stripper kept chewing up the wires because I was using the solid-core notches. The stranded side's 26 AWG hole works.
@@ -84,3 +88,27 @@
 **Numbers:** 68 header joints (44 on the Black Pill, 24 on the breakouts). Iron at 340 °C, leaded solder.
 
 **Next:** power check and DFU reconnect, blink PC13 in STM32CubeIDE, pick up the rocket kit (Dec 5–15).
+
+## 2026-12-26: Toolchain set up, first firmware running
+**Did:**
+- Checked the soldered Black Pill: power LED on, and it reconnects over USB DFU (device ID 0x431)
+- Set up the firmware toolchain: VS Code with ST's STM32CubeIDE extension, plus STM32CubeMX 6.19.0, building with CMake and GCC
+- Created the firmware project in CubeMX (PC13 as the LED output, Serial Wire debug on) and committed it to `firmware/`
+- Wrote the first program, a double-flash blink on PC13, and loaded it onto the board. It works. I used two flashes and a pause so it can't be mistaken for a stock blink demo.
+- Confirmed the ST-Link V2 and its drivers work on my PC. It isn't wired to the board yet.
+
+<img width="530" alt="Soldered Black Pill powered over USB-C with the red power LED and blue PC13 LED lit" src="photos/2026-12-26-black-pill-power-check.jpg" />
+
+*Power check after soldering, before loading my own code.*
+
+**Problems / decisions:**
+- STM32CubeIDE 2.x no longer includes CubeMX, so the pin setup needs a separate install either way. Went with ST's VS Code extension instead of the standalone CubeIDE.
+- The STM32 extension didn't load at first because VS Code had the window in Restricted Mode. Trusting the folder and reloading fixed it.
+- CubeMX first generated a CubeIDE project instead of a CMake one, so there was no `CMakeLists.txt`. Cleared the generated files, set the toolchain to CMake and generated again; the pin settings are kept in `firmware.ioc`.
+- The extension's Configure button did nothing until I set VS Code's "Use CMake Presets" setting to always.
+- The first build failed with `LED_Pin` undeclared. That name comes from the pin's user label in CubeMX, which I hadn't set on PC13.
+- My own drivers will go in `app/drivers/`, not `drivers/`. Windows treats `drivers` and ST's generated `Drivers` as the same folder.
+
+**Numbers:** Blink uses 5,956 B of flash (1.14% of 512 KB) and 1,584 B of RAM (1.21% of 128 KB). Runs on the internal 16 MHz oscillator for now. The board's external crystal is 25 MHz (marked SJK 25000), which USB will need later.
+
+**Next:** wire up the ST-Link for flashing and debugging, plan the Tier 1 pinout, then read each sensor's ID over SPI.
