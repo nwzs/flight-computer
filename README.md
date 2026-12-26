@@ -19,7 +19,7 @@ A model-rocket flight computer that logs barometric altitude and 6-axis IMU data
 - [x] Tier 1 parts sourced (BMP390 out of stock everywhere → BMP388 for Tier 1)
 - [x] First connection to the STM32F411 over USB DFU (device ID 0x431)
 - [x] Headers soldered on the Black Pill and sensor breakouts
-- [ ] LED blink from STM32CubeIDE
+- [x] LED blink from STM32CubeIDE
 - [ ] SPI drivers: BMP388, LSM6DSO32, W25Q128 (WHO_AM_I / chip ID checks)
 - [ ] Logging + flight state machine, "fake flight" test replaying the OpenRocket CSV
 - [ ] Measured OpenRocket model from the built kit
