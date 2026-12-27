@@ -2,7 +2,7 @@
 
 A model-rocket flight computer that logs barometric altitude and 6-axis IMU data from the pad to landing, built in three tiers: an off-the-shelf perfboard logger, then a custom 4-layer PCB, then telemetry.
 
-> **Status:** Phase 1 (breadboard). All Tier 1 electronics in hand, and the STM32 toolchain is verified on the board. Headers are soldered on the Black Pill and all three sensor boards. Next: blink, then SPI sensor drivers. First flight planned for spring 2027. Progress is logged in the [dev log](docs/dev-log.md).
+> **Status:** Phase 1 (breadboard). All Tier 1 electronics and the rocket kit are in hand, headers are soldered, and the first firmware (LED blink) runs on the board. Next: Tier 1 pinout, then SPI sensor drivers. First flight planned for spring 2027. Progress is logged in the [dev log](docs/dev-log.md).
 
 ## Tier status
 
