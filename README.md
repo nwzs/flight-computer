@@ -8,7 +8,7 @@ A model-rocket flight computer that logs barometric altitude and 6-axis IMU data
 
 | Tier | What it is | Status |
 |---|---|---|
-| 1 | WeAct Black Pill (STM32F411) + Adafruit BMP388 / LSM6DSO32 / W25Q128 breakouts on perfboard, flown in an Estes Orbitron | **In progress**: parts in hand, MCU toolchain verified, headers soldered |
+| 1 | WeAct Black Pill (STM32F411) + Adafruit BMP388 / LSM6DSO32 / W25Q128 breakouts on perfboard, flown in an Estes Orbitron | **In progress**: headers soldered, first firmware running |
 | 2 | Custom 4-layer PCB, JLCPCB-assembled (`hardware/fc-v1`) | Not started |
 | 3 | LoRa telemetry (RFM95W, DNP footprint on Tier 2), then deployment control | Not started |
 
