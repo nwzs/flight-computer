@@ -95,7 +95,8 @@
 - Set up the firmware toolchain: VS Code with ST's STM32CubeIDE extension, plus STM32CubeMX 6.19.0, building with CMake and GCC
 - Created the firmware project in CubeMX (PC13 as the LED output, Serial Wire debug on) and committed it to `firmware/`
 - Wrote the first program, a double-flash blink on PC13, and loaded it onto the board. It works. I used two flashes and a pause so it can't be mistaken for a stock blink demo.
-- Confirmed the ST-Link V2 and its drivers work on my PC. It isn't wired to the board yet.
+- Picked up the rocket kit and motors a couple of days earlier
+- Wired up the ST-Link V2 for debugging. My PC detects it, but it can't connect to the chip yet.
 
 <img width="530" alt="Soldered Black Pill powered over USB-C with the red power LED and blue PC13 LED lit" src="photos/2026-12-26-black-pill-power-check.jpg" />
 
@@ -108,6 +109,7 @@
 - The extension's Configure button did nothing until I set VS Code's "Use CMake Presets" setting to always.
 - The first build failed with `LED_Pin` undeclared. That name comes from the pin's user label in CubeMX, which I hadn't set on PC13.
 - My own drivers will go in `app/drivers/`, not `drivers/`. Windows treats `drivers` and ST's generated `Drivers` as the same folder.
+- The ST-Link fails with "No STM32 target found". Its 5V pin reads 4.99 V where expected, the four SWD joints and three wires all pass continuity, and SCK and DIO aren't shorted. Slowing it to 5 kHz, connecting in BOOT0 mode and trying the other pin row didn't help. The likeliest cause is the ST-Link itself, a cheap clone, so I'm flashing over USB DFU for now.
 
 **Numbers:** Blink uses 5,956 B of flash (1.14% of 512 KB) and 1,584 B of RAM (1.21% of 128 KB). Runs on the internal 16 MHz oscillator for now. The board's external crystal is 25 MHz (marked SJK 25000), which USB will need later.
 
