@@ -113,4 +113,4 @@
 
 **Numbers:** Blink uses 5,956 B of flash (1.14% of 512 KB) and 1,584 B of RAM (1.21% of 128 KB). Runs on the internal 16 MHz oscillator for now. The board's external crystal is 25 MHz (marked SJK 25000), which USB will need later.
 
-**Next:** wire up the ST-Link for flashing and debugging, plan the Tier 1 pinout, then read each sensor's ID over SPI.
+**Next:** plan the Tier 1 pinout, wire the sensors on the breadboard, then read each one's ID over SPI. Update or replace the ST-Link later.
