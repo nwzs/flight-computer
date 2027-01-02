@@ -122,9 +122,11 @@
 - Added USB serial (CDC) in CubeMX and printed a line with the time since startup to VS Code's Serial Monitor
 
 <img width="1403" height="857" alt="Screenshot 2027-01-01 185503" src="https://github.com/user-attachments/assets/4e1ec92a-a7e8-4d8d-ba78-1fcd308095aa" />
+
 *Clock setup in CubeMX: the 25 MHz crystal feeds the PLL, giving 96 MHz for the core and 48 MHz for USB.*
 
 <img width="894" height="416" alt="Screenshot 2027-01-01 191047" src="https://github.com/user-attachments/assets/08d9d719-3239-4110-be9f-8b685192fcc3" />
+
 *The board printing its time since startup to VS Code's Serial Monitor.*
 
 **Problems / decisions:**
