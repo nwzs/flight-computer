@@ -114,3 +114,16 @@
 **Numbers:** Blink uses 5,956 B of flash (1.14% of 512 KB) and 1,584 B of RAM (1.21% of 128 KB). Runs on the internal 16 MHz oscillator for now. The board's external crystal is 25 MHz (marked SJK 25000), which USB will need later.
 
 **Next:** plan the Tier 1 pinout, wire the sensors on the breadboard, then read each one's ID over SPI. Update or replace the ST-Link later.
+
+
+## 2027-01-01: Board talks to the PC over USB
+**Did:**
+- Switched the clock from the internal oscillator to the board's 25 MHz crystal: 96 MHz core, 48 MHz for USB
+- Added USB serial (CDC) in CubeMX and printed a line with the time since startup to VS Code's Serial Monitor
+
+**Problems / decisions:**
+- USB can't run from the internal oscillator on this chip, so CubeMX flagged the clock setup until I switched the PLL to the crystal.
+
+**Numbers:** 30,936 B of flash (5.90%) and 9,440 B of RAM (7.20%), mostly the USB library. Lines arrive every 1,205 ms. The delays add up to 1,200 ms, and each of the five adds about 1 ms.
+
+**Next:** wire up the BMP388 on the breadboard and read its chip ID (0x50).
